@@ -1,2 +1,52 @@
-{"name":"МОЙ ШТАБ 2.0","short_name":"МОЙ ШТАБ","start_url":"./","display":"standalone","background_color":"#f5f1e9","theme_color":"#202523","lang":"ru","icons":[]}
-
+{
+  "name": "МОЙ ШТАБ 2.0",
+  "short_name": "МОЙ ШТАБ",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f9fc",
+  "theme_color": "#102238",
+  "lang": "ru",
+  "description": "Личная система опоры: задачи, календарь, финансы и здоровье",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Добавить задачу",
+      "short_name": "Задача",
+      "url": "./?quick=task",
+      "icons": [
+        {
+          "src": "./icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Открыть календарь",
+      "short_name": "Календарь",
+      "url": "./?page=calendar",
+      "icons": [
+        {
+          "src": "./icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
