@@ -1,0 +1,52 @@
+/* Finance reference screen */
+#page-finance.finance-reference-page{display:block}
+#page-finance.finance-reference-page>.finance-legacy{display:none}
+.finance-reference{display:flex;flex-direction:column;gap:22px}
+.finance-reference .finance-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.finance-reference .finance-top h2{margin:4px 0 0}
+.finance-reference .finance-top-actions{display:flex;align-items:center;gap:12px}
+.finance-reference .month-select{border:1px solid #d8e4f2;background:#fff;border-radius:14px;padding:13px 18px;font:700 16px inherit;color:#10243b}
+.finance-reference .finance-ref-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.finance-reference .finance-ref-stat{display:flex;align-items:center;gap:18px;padding:24px;border-radius:22px;background:#fff;box-shadow:0 12px 28px rgba(20,50,90,.09);border:1px solid #e4edf6}
+.finance-reference .finance-ref-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:#e8f3ff;color:#1675e5;font-size:28px}
+.finance-reference .finance-ref-stat small{display:block;color:#8293aa;font-weight:600;margin-bottom:7px}
+.finance-reference .finance-ref-stat strong{font-size:32px;letter-spacing:-.03em}
+.finance-reference .finance-columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:18px}
+.finance-reference .finance-panel{padding:22px;border-radius:22px;background:#fff;box-shadow:0 12px 28px rgba(20,50,90,.08);border:1px solid #e4edf6}
+.finance-reference .finance-panel h3{margin:0 0 16px;font-size:24px}
+.finance-reference .finance-table{width:100%;border-collapse:collapse}
+.finance-reference .finance-table th{background:#eef5fb;color:#536b88;text-align:left;padding:10px 12px;font-size:14px}
+.finance-reference .finance-table th:first-child{border-radius:10px 0 0 10px}
+.finance-reference .finance-table th:last-child{border-radius:0 10px 10px 0}
+.finance-reference .finance-table td{padding:11px 12px;border-bottom:1px solid #e5edf5;color:#1d3553}
+.finance-reference .finance-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.finance-reference .finance-table tfoot td{background:#eef5fb;font-weight:800;border-bottom:0}
+.finance-reference .finance-chart{height:190px;display:flex;align-items:flex-end;justify-content:center;gap:90px;padding:18px 24px 5px;border-bottom:1px solid #b9cbe0;position:relative}
+.finance-reference .finance-chart:before{content:'60 000 ₽\A 45 000 ₽\A 30 000 ₽\A 15 000 ₽\A 0 ₽';white-space:pre;position:absolute;left:0;top:14px;line-height:34px;color:#71839a;font-size:13px}
+.finance-reference .finance-bar{width:132px;background:#1678e8;border-radius:7px 7px 0 0;position:relative;z-index:1}
+.finance-reference .finance-bar b{position:absolute;top:-26px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.finance-reference .finance-chart-labels{display:flex;justify-content:center;gap:100px;padding-top:10px;color:#405a78}
+.finance-reference .production-card{display:flex;flex-direction:column;gap:18px}
+.finance-reference .production-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #dfe8f2}
+.finance-reference .production-row:last-of-type{border-bottom:0}
+.finance-reference .production-row span{display:flex;align-items:center;gap:12px}
+.finance-reference .production-row i{font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#e8f3ff;color:#1675e5}
+.finance-reference .production-progress{height:12px;background:#d7e7f8;border-radius:10px;overflow:hidden}
+.finance-reference .production-progress i{display:block;height:100%;width:0;background:#1678e8;border-radius:10px}
+.finance-reference .operation-list{display:flex;flex-direction:column}
+.finance-reference .operation-row{display:grid;grid-template-columns:120px 1.5fr 1fr 140px 120px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #e5edf5}
+.finance-reference .operation-row small{color:#7c8fa7}
+.finance-reference .amount-income{color:#16875b;font-weight:800}
+.finance-reference .amount-expense{color:#d55252;font-weight:800}
+.finance-reference .finance-ref-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(12,31,52,.57);backdrop-filter:blur(10px)}
+.finance-reference .finance-ref-modal[hidden]{display:none}
+.finance-reference .finance-ref-dialog{width:min(620px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:24px;background:#fff;padding:28px;box-shadow:0 28px 80px rgba(9,30,55,.28)}
+.finance-reference .finance-ref-dialog header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.finance-reference .finance-ref-dialog h3{margin:0;font-size:28px}
+.finance-reference .finance-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.finance-reference .finance-form-grid label{display:flex;flex-direction:column;gap:7px;color:#71839a;font-weight:700}
+.finance-reference .finance-form-grid label:first-child,.finance-reference .finance-form-grid label:last-child{grid-column:1/-1}
+.finance-reference .finance-form-grid input,.finance-reference .finance-form-grid select{padding:14px;border-radius:12px;border:1px solid #d6e2ef;font:inherit;color:#152b47;background:#fff}
+.finance-reference .finance-dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
+@media(max-width:1050px){.finance-reference .finance-columns{grid-template-columns:1fr}.finance-reference .operation-row{grid-template-columns:90px 1fr 110px}.finance-reference .operation-row>:nth-child(3){display:none}}
+@media(max-width:720px){.finance-reference .finance-top{flex-direction:column}.finance-reference .finance-top-actions{width:100%;justify-content:space-between}.finance-reference .finance-ref-grid{grid-template-columns:1fr}.finance-reference .finance-form-grid{grid-template-columns:1fr}.finance-reference .finance-form-grid label:first-child,.finance-reference .finance-form-grid label:last-child{grid-column:auto}.finance-reference .operation-row{grid-template-columns:1fr auto}.finance-reference .operation-row>:nth-child(1),.finance-reference .operation-row>:nth-child(3){display:none}.finance-reference .finance-chart{gap:40px}.finance-reference .finance-chart-labels{gap:50px}}
