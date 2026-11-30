@@ -1,5 +1,5 @@
 /* Finance reference screen */
-#page-finance.finance-reference-page{display:block}
+.page#page-finance.finance-reference-page{display:none}.page#page-finance.finance-reference-page.active{display:block}
 #page-finance.finance-reference-page>.finance-legacy{display:none}
 .finance-reference{display:flex;flex-direction:column;gap:22px}
 .finance-reference .finance-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
