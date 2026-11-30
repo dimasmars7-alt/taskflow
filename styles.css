@@ -38,3 +38,18 @@ body{background:radial-gradient(circle at 80% -10%,#e6f3ff 0,#f7f9fc 38%,#f7f9fc
 .focus .link-btn{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 17px;border:1px solid rgba(255,255,255,.26);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;transition:background .18s,transform .18s}
 .focus .link-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
 @media(max-width:800px){.focus-copy{max-width:100%}#focusInput{min-height:70px;font-size:20px}.focus .link-btn{min-height:38px}}
+
+/* Calendar refinement */
+.calendar-main .weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0!important;align-items:center;min-height:32px;margin:0 0 8px;padding:0 6px;color:#657991;font-size:12px;font-weight:900;letter-spacing:.02em}
+.calendar-main .weekdays span{text-align:center}
+.calendar-cell{cursor:pointer!important;transition:background .18s,box-shadow .18s,transform .18s!important}
+.calendar-cell.has-event{background:linear-gradient(180deg,#fff,#f8fbff)!important}
+.calendar-cell.selected{box-shadow:inset 0 0 0 2px var(--blue)!important;background:#eef6ff!important;color:var(--blue)!important}
+.calendar-cell.selected b{font-weight:900}
+.calendar-cell.outside{cursor:default!important}
+.calendar-main .cell-events{left:8px;right:8px;bottom:7px;display:grid;gap:3px;max-height:42px}
+.calendar-main .cell-event-chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upcoming-card{min-height:455px!important}
+.upcoming-card .calendar-empty{flex:1;min-height:290px}
+.day-timeline .calendar-empty{min-height:150px}
+@media(max-width:800px){.calendar-main .weekdays{padding:0 2px}.calendar-main .cell-events{left:5px;right:5px}.calendar-main .cell-event-chip{font-size:8px;padding:2px 3px}}
