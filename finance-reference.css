@@ -50,3 +50,15 @@
 .finance-reference .finance-dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
 @media(max-width:1050px){.finance-reference .finance-columns{grid-template-columns:1fr}.finance-reference .operation-row{grid-template-columns:90px 1fr 110px}.finance-reference .operation-row>:nth-child(3){display:none}}
 @media(max-width:720px){.finance-reference .finance-top{flex-direction:column}.finance-reference .finance-top-actions{width:100%;justify-content:space-between}.finance-reference .finance-ref-grid{grid-template-columns:1fr}.finance-reference .finance-form-grid{grid-template-columns:1fr}.finance-reference .finance-form-grid label:first-child,.finance-reference .finance-form-grid label:last-child{grid-column:auto}.finance-reference .operation-row{grid-template-columns:1fr auto}.finance-reference .operation-row>:nth-child(1),.finance-reference .operation-row>:nth-child(3){display:none}.finance-reference .finance-chart{gap:40px}.finance-reference .finance-chart-labels{gap:50px}}
+
+/* Modal safety fallback: keep finance forms above the page even if another stylesheet overrides the scope. */
+.finance-ref-modal{position:fixed!important;inset:0!important;z-index:9999!important;display:grid!important;place-items:center!important;padding:24px!important;background:rgba(12,31,52,.57)!important;backdrop-filter:blur(10px)!important;overflow:auto!important}
+.finance-ref-modal[hidden]{display:none!important}
+.finance-ref-dialog{width:min(620px,100%)!important;max-height:calc(100vh - 48px)!important;overflow:auto!important;border-radius:24px!important;background:#fff!important;padding:28px!important;box-shadow:0 28px 80px rgba(9,30,55,.28)!important;box-sizing:border-box!important}
+.finance-ref-dialog header{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;margin-bottom:22px!important;gap:16px!important}
+.finance-form-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}
+.finance-form-grid label{display:flex!important;flex-direction:column!important;gap:7px!important;color:#71839a!important;font-weight:700!important}
+.finance-form-grid label:first-child,.finance-form-grid label:last-child{grid-column:1/-1!important}
+.finance-form-grid input,.finance-form-grid select{width:100%!important;box-sizing:border-box!important;padding:14px!important;border-radius:12px!important;border:1px solid #d6e2ef!important;font:inherit!important;color:#152b47!important;background:#fff!important}
+.finance-dialog-actions{display:flex!important;justify-content:flex-end!important;gap:12px!important;margin-top:22px!important}
+@media(max-width:720px){.finance-form-grid{grid-template-columns:1fr!important}.finance-form-grid label:first-child,.finance-form-grid label:last-child{grid-column:auto!important}.finance-ref-dialog{padding:20px!important;max-height:calc(100vh - 24px)!important}}
