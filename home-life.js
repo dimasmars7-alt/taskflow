@@ -1,5 +1,5 @@
 (()=>{
-  const KEY='shtab-v4', q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+  const KEY='shtab-home-life-v1', q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
   const today=new Date().toISOString().slice(0,10), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const seed={tasks:[{id:'hl-1',title:'Разобрать вещи в спальне',room:'bedroom',time:'10:00',done:false},{id:'hl-2',title:'Купить средства для уборки',room:'kitchen',time:'14:00',done:false},{id:'hl-3',title:'Проверить фильтр воды',room:'bathroom',time:'19:00',done:false}],purchases:[{id:'hp-1',title:'Средство для стекол',amount:350,done:false},{id:'hp-2',title:'Лампочка E27',amount:180,done:false},{id:'hp-3',title:'Органайзер для кабелей',amount:790,done:false}],repeats:[{id:'hr-1',title:'Полить растения',due:'Сегодня',icon:'🪴'},{id:'hr-2',title:'Уборка кухни',due:'Завтра',icon:'🧹'},{id:'hr-3',title:'Оплатить коммунальные',due:'15 дек.',icon:'▤'}],expenses:[]};
   const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}'), write=s=>localStorage.setItem(KEY,JSON.stringify(s)), ensure=s=>(s.homeLife??=(window.structuredClone?structuredClone(seed):JSON.parse(JSON.stringify(seed))),s);
