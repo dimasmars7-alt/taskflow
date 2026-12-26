@@ -37,7 +37,7 @@ function closeActionMenu(){actionMenu.hidden=true;actionMenu.replaceChildren()}
 function storedAction(t,label){
  if(t.kind==='task'){
   if(label==='Отметить выполненной'||label==='Вернуть в задачи'){select(t.date);const item=[...document.querySelectorAll('#calendar-day-list [data-task-id],#calendar-list [data-task-id]')].find(x=>x.dataset.taskId===String(t.id));const checkbox=item?.querySelector('input[type="checkbox"]');if(checkbox&&checkbox.checked!==(label==='Отметить выполненной'))checkbox.click();return}
-  select(t.date);const item=[...document.querySelectorAll('#calendar-day-list [data-task-id],#calendar-list [data-task-id]')].find(x=>x.dataset.taskId===String(t.id));const action=[...(item?.querySelectorAll('button')||[])].find(x=>x.textContent.trim()===label);action?.click();return
+  select(t.date);const item=[...document.querySelectorAll('#calendar-day-list [data-task-id],#calendar-list [data-task-id]')].find(x=>x.dataset.taskId===String(t.id)&&[...(x.querySelectorAll('button')||[])].some(button=>button.textContent.trim()===label));const action=[...(item?.querySelectorAll('button')||[])].find(x=>x.textContent.trim()===label);action?.click();return
  }
  const list=t.kind==='event'?'#calendar-day-list,#event-list':t.kind==='schedule'?'#routine-list':null;if(!list)return;
  if(t.kind==='event')select(t.date);
