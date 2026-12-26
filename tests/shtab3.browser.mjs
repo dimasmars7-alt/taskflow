@@ -50,6 +50,7 @@ try{
   await page.locator('#nav button[data-page="calendar"]').click();
   await page.locator('[data-calendar-mode="month"]').click();
   assert.match(await page.locator('#calendar-board').innerText(),/Проверить новый штаб/);
+  await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
   await page.locator('#calendar-day-list .agenda-action-edit').click();
   await page.locator('#task-title').fill('Проверить изменённую задачу');
