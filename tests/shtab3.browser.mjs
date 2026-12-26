@@ -30,11 +30,11 @@ try{
   assert.equal(await page.locator('.holiday-snow').evaluate(el=>getComputedStyle(el).pointerEvents),'none','snow never blocks planner controls');
   assert.notEqual(await page.locator('#page-title').evaluate(el=>getComputedStyle(el,'::after').content),'none','tree decor appears beside the title');
   await page.locator('#nav button[data-page="tasks"]').click();
-  const desktopCompact=await page.evaluate(()=>({
-    card:getComputedStyle(document.querySelector('#page-tasks>.card')).paddingTop,
-    button:getComputedStyle(document.querySelector('#page-tasks .btn')).minHeight,
-    field:getComputedStyle(document.querySelector('#page-tasks .form input')).minHeight
-  }));
+  const desktopCompact={
+    card:await page.locator('#page-tasks>.day-workspace').evaluate(el=>getComputedStyle(el).paddingTop),
+    button:await page.locator('#new-task').evaluate(el=>getComputedStyle(el).minHeight),
+    field:await page.locator('#task-title').evaluate(el=>getComputedStyle(el).minHeight)
+  };
   assert.equal(desktopCompact.card,'17px','desktop cards use compact spacing');
   assert.equal(desktopCompact.button,'36px','desktop actions use compact buttons');
   assert.equal(desktopCompact.field,'38px','desktop form fields use compact sizing');
