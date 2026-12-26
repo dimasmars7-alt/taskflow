@@ -53,7 +53,6 @@ try{
   await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
   await page.locator('#calendar-agenda .agenda-action-edit').click();
-  console.log('task edit state',await page.evaluate(()=>{const el=document.querySelector('#task-title'),editor=el?.closest('details');let chain=[],node=el;for(let i=0;node&&i<7;i++,node=node.parentElement){const cs=getComputedStyle(node),r=node.getBoundingClientRect();chain.push({tag:node.tagName,id:node.id,cls:node.className,display:cs.display,visibility:cs.visibility,hidden:node.hidden,rect:[r.x,r.y,r.width,r.height]})}return {open:editor?.open,media:matchMedia('(min-width: 901px)').matches,chain}}));
   await page.locator('#task-title').fill('Проверить изменённую задачу');
   await page.locator('#task-time').fill('11:15');
   await page.locator('#task-end-time').fill('12:00');
@@ -62,6 +61,7 @@ try{
   await page.locator('[data-calendar-mode="day"]').click();
   assert.match(await page.locator('#calendar-agenda').innerText(),/Проверить изменённую задачу/);
   await page.locator('#calendar-agenda .agenda-action-delete').click();
+  await page.locator('.shtab-dialog__accept').click();
   assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Проверить изменённую задачу/);
 
   // Goal stages, linked tasks, completion, edits, deletes, and persistence.
@@ -122,6 +122,7 @@ try{
   await page.locator('#event-form button[type=submit]').click();
   assert.match(await page.locator('#calendar-agenda').innerText(),/Изменённое событие.*13:45/s);
   await page.locator('#calendar-agenda .agenda-action-delete').click();
+  await page.locator('.shtab-dialog__accept').click();
   assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Изменённое событие/);
   await page.locator('.mobile-more-button').click();
   await page.locator('#nav button[data-page="finance"]').click();
