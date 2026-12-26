@@ -52,7 +52,7 @@ try{
   assert.match(await page.locator('#calendar-board').innerText(),/Проверить новый штаб/);
   await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
-  await page.locator('#calendar-day-list .agenda-action-edit').click();
+  await page.locator('#calendar-day-list button').filter({hasText:'Править'}).click();
   await page.locator('#task-title').fill('Проверить изменённую задачу');
   await page.locator('#task-time').fill('11:15');
   await page.locator('#task-end-time').fill('12:00');
@@ -60,7 +60,7 @@ try{
   await page.locator('#nav button[data-page="calendar"]').click();
   await page.locator('[data-calendar-mode="day"]').click();
   assert.match(await page.locator('#calendar-day-list').innerText(),/Проверить изменённую задачу/);
-  await page.locator('#calendar-day-list .agenda-action-delete').click();
+  await page.locator('#calendar-day-list button').filter({hasText:'Удалить'}).click();
   assert.doesNotMatch(await page.locator('#calendar-day-list').innerText(),/Проверить изменённую задачу/);
 
   // Goal stages, linked tasks, completion, edits, deletes, and persistence.
