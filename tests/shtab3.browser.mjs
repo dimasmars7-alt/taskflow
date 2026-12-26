@@ -90,7 +90,7 @@ try{
   await page.locator('#all-tasks .task-item').filter({hasText:'Browser test linked task'}).locator('input[type=checkbox]').check();
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.done,linkedTaskId),true,'task completion is saved');
   await page.locator('#nav button[data-page="goals"]').click();
-  await page.locator('.goal-node[data-level="annual"]').filter({hasText:'Browser test annual goal'}).locator('details > summary').click();
+  await page.locator('#goals-list details > summary').click();
   await page.locator('.goal-node[data-level="quarter"]').filter({hasText:'Browser test quarter'}).getByRole('button',{name:'Править'}).click();
   await page.locator('#goal-title').fill('Browser test quarter edited');
   await page.locator('#goal-submit').click();
