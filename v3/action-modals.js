@@ -122,7 +122,7 @@
   const task = mountCard("task-form", "Новая задача");
   const event = mountCard("event-form", "Новое событие");
   const goal = mountCard("goal-form", "Новая цель");
-  const balance = mountForm("balance-form", "Исходный баланс");
+  const balance = window.matchMedia("(min-width: 901px)").matches ? mountForm("balance-form", "Исходный баланс") : mountCard("balance-form", "Исходный баланс");
   const transaction = mountCard("transaction-form", "Новая операция");
   const habit = mountCard("habit-form", "Новая привычка");
   const purchase = mountCard("purchase-form", "Новая покупка");
