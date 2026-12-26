@@ -52,16 +52,16 @@ try{
   assert.match(await page.locator('#calendar-board').innerText(),/Проверить новый штаб/);
   await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
-  await page.locator('#calendar-day-list button').filter({hasText:'Править'}).click();
+  await page.locator('#calendar-agenda .agenda-action-edit').click();
   await page.locator('#task-title').fill('Проверить изменённую задачу');
   await page.locator('#task-time').fill('11:15');
   await page.locator('#task-end-time').fill('12:00');
   await page.locator('#task-form button[type=submit]').click();
   await page.locator('#nav button[data-page="calendar"]').click();
   await page.locator('[data-calendar-mode="day"]').click();
-  assert.match(await page.locator('#calendar-day-list').innerText(),/Проверить изменённую задачу/);
-  await page.locator('#calendar-day-list button').filter({hasText:'Удалить'}).click();
-  assert.doesNotMatch(await page.locator('#calendar-day-list').innerText(),/Проверить изменённую задачу/);
+  assert.match(await page.locator('#calendar-agenda').innerText(),/Проверить изменённую задачу/);
+  await page.locator('#calendar-agenda .agenda-action-delete').click();
+  assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Проверить изменённую задачу/);
 
   // Goal stages, linked tasks, completion, edits, deletes, and persistence.
   await page.locator('#nav button[data-page="goals"]').click();
@@ -111,17 +111,17 @@ try{
   await page.locator('#event-note').fill('Проверка календарной записи');
   await page.locator('#event-date').fill(await page.locator('#calendar-date').evaluate(el=>el.value));
   await page.locator('#event-form button[type=submit]').click();
-  assert.match(await page.locator('#event-list').innerText(),/Тестовое событие.*12:30/s);
-  assert.match(await page.locator('#event-list').innerText(),/45 мин/,'event duration follows the selected end time');
+  assert.match(await page.locator('#calendar-agenda').innerText(),/Тестовое событие.*12:30/s);
+  assert.match(await page.locator('#calendar-agenda').innerText(),/45 мин/,'event duration follows the selected end time');
   assert.equal(await page.locator('#event-time').evaluate(el=>el.closest('.time-range-row')===document.querySelector('#event-end-time').closest('.time-range-row')),true,'start and end share one row');
-  await page.locator('#event-list button').filter({hasText:'Править'}).click();
+  await page.locator('#calendar-agenda .agenda-action-edit').click();
   await page.locator('#event-title').fill('Изменённое событие');
   await page.locator('#event-time').fill('13:45');
   await page.locator('#event-end-time').fill('14:45');
   await page.locator('#event-form button[type=submit]').click();
-  assert.match(await page.locator('#event-list').innerText(),/Изменённое событие.*13:45/s);
-  await page.locator('#event-list button').filter({hasText:'Удалить'}).click();
-  assert.doesNotMatch(await page.locator('#event-list').innerText(),/Изменённое событие/);
+  assert.match(await page.locator('#calendar-agenda').innerText(),/Изменённое событие.*13:45/s);
+  await page.locator('#calendar-agenda .agenda-action-delete').click();
+  assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Изменённое событие/);
   await page.locator('.mobile-more-button').click();
   await page.locator('#nav button[data-page="finance"]').click();
   await page.getByRole('button',{name:'Изменить баланс'}).click();
@@ -208,9 +208,9 @@ try{
   await page.locator('#event-date').fill(await page.locator('#calendar-date').evaluate(el=>el.value));
   await page.locator('#event-time').fill('14:20');
   await page.locator('#event-form button[type=submit]').click();
-  assert.match(await page.locator('#event-list').innerText(),/Событие с телефона.*14:20/s,'mobile event creation saves date and time');
-  await page.locator('#event-list button').filter({hasText:'Удалить'}).click();
-  assert.doesNotMatch(await page.locator('#event-list').innerText(),/Событие с телефона/,'mobile event deletion updates the calendar immediately');
+  assert.match(await page.locator('#calendar-agenda').innerText(),/Событие с телефона.*14:20/s,'mobile event creation saves date and time');
+  await page.locator('#calendar-agenda .agenda-action-delete').click();
+  assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Событие с телефона/,'mobile event deletion updates the calendar immediately');
   await page.locator('#event-time').evaluate(el=>el.closest('.time-picker-wrap').querySelector('.time-picker-trigger').click());
   const pickerLayout=await page.locator('#event-time').evaluate(el=>{
     const panel=el.closest('.time-picker-wrap').querySelector('.time-picker-panel'),list=panel.querySelector('.time-picker-list'),choice=list.querySelector('.time-picker-choice'),p=panel.getBoundingClientRect();
