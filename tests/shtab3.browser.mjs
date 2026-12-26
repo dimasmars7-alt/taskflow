@@ -67,6 +67,7 @@ try{
 
   // Goal stages, linked tasks, completion, edits, deletes, and persistence.
   await page.locator('#nav button[data-page="goals"]').click();
+  await page.locator('#page-goals button').filter({hasText:'+ Новая цель'}).click();
   await page.locator('#goal-title').fill('Browser test annual goal');
   await page.locator('#goal-level').selectOption('annual');
   await page.locator('#goal-total').fill('2');
