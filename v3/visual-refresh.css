@@ -1475,3 +1475,45 @@ main{position:relative}
 
 /* Реестры жизненных направлений */
 .register-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.register-panel{min-width:0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.register-panel h3{margin-top:0}.register-list{display:grid;gap:8px;margin-top:12px}.register-entry{min-width:0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card)}.register-entry-head,.register-entry-line,.register-entry-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.register-entry-line{justify-content:flex-start;margin:8px 0}.register-entry-meta{margin:7px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.register-entry select,.register-entry input,.register-entry textarea{max-width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--fg)}.register-room summary{cursor:pointer;font-weight:650}.register-room form{margin-top:12px}.register-metric{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}.register-metric span{font-size:12px;color:var(--muted)}.register-metric strong{font-size:16px}.register-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}.register-reminder-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.register-reminder-enabled{display:flex;align-items:center;gap:9px;min-width:0}.finance-unassigned-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.finance-unassigned-row>span:first-child{min-width:180px;flex:1;overflow-wrap:anywhere}.finance-unassigned-row .item-actions{display:flex;gap:6px;flex-wrap:wrap}.finance-plan-row .item-actions select{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--field);color:var(--fg);max-width:150px}.production-record-form{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:850px){.register-columns{grid-template-columns:1fr}}@media(max-width:520px){.register-panel{padding:12px}.finance-unassigned-row,.register-entry-head{align-items:flex-start}.finance-unassigned-row .item-actions{width:100%}.finance-unassigned-row button{flex:1}.register-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Compact, consistent desktop workspace. Mobile layout keeps its existing spacing. */
+@media (min-width: 901px) {
+  .grid { gap: 14px; }
+  .grid:not(.hidden) > .card { padding: 17px; border-radius: 16px; }
+  .grid:not(.hidden) > .card h2 { margin-bottom: 10px; }
+  .grid:not(.hidden) > .card > .row { gap: 10px; }
+  .grid:not(.hidden) > .card .form { gap: 10px; }
+  .grid:not(.hidden) > .card .form label { gap: 5px; }
+  .grid:not(.hidden) > .card .form input,
+  .grid:not(.hidden) > .card .form select,
+  .grid:not(.hidden) > .card .form textarea,
+  .grid:not(.hidden) > .card .calendar-choice,
+  .grid:not(.hidden) > .card .goal-filter,
+  .grid:not(.hidden) > .card input[type="date"],
+  .grid:not(.hidden) > .card input[type="month"] {
+    min-height: 38px; padding: 7px 10px; border-radius: 9px;
+  }
+  .grid:not(.hidden) > .card .form textarea { min-height: 62px; }
+  .grid:not(.hidden) > .card .btn { min-height: 36px; padding: 7px 11px; border-radius: 9px; font-size: 13px; }
+  .grid:not(.hidden) > .card .list { gap: 7px; }
+  .grid:not(.hidden) > .card .list li { padding: 9px 11px; border-radius: 10px; }
+  .grid:not(.hidden) > .card details > summary { cursor: pointer; }
+  .grid:not(.hidden) > .card details:not([open]) > summary { color: var(--fg); }
+  .grid:not(.hidden) > .card details > summary::marker { color: var(--accent); }
+  #page-goals .goal-node { padding: 11px; border-radius: 11px; }
+  #page-goals .goal-node-head { gap: 7px; }
+  #page-goals .goal-children { gap: 7px; margin-top: 6px; }
+  #page-goals .goal-card-actions { gap: 6px; }
+  #page-calendar .calendar-main, #page-calendar .calendar-detail,
+  #page-calendar .calendar-routine, #page-calendar .calendar-editor { min-width: 0; }
+  #page-calendar .calendar-top { gap: 9px; }
+  #page-calendar .calendar-day-list .agenda-record { min-height: 44px; }
+  #page-tasks .day-timeline > li { padding: 9px 11px; }
+  #page-homeProjects .register-panel { padding: 13px; }
+  #page-homeProjects .register-entry { padding: 10px; }
+  #page-homeProjects .grocery-grid { gap: 10px; }
+  #page-finance .finance-plan-column { padding: 11px; }
+  #page-finance .finance-plan-summary,
+  #page-finance .finance-plan-actual { gap: 8px; }
+}
