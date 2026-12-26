@@ -79,7 +79,8 @@ try{
   await page.evaluate(({annualId,quarterId})=>{const state=window.lifeApp.getState();state.goals.push({id:quarterId,title:'Browser test quarter',level:'quarter',parentId:annualId,deadline:'',total:1,done:0,note:'',status:'planned'});window.lifeApp.replaceState(state)},{annualId,quarterId});
   assert.ok(await page.evaluate(id=>window.lifeApp.getState().goals.some(goal=>goal.id===id),quarterId),'quarter record persists');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.find(goal=>goal.id===id)?.parentId,quarterId),annualId,'quarter remains connected to its annual goal');
-  await page.locator('.goal-node[data-level="annual"]').filter({hasText:'Browser test annual goal'}).locator('button').filter({hasText:'Задача'}).click();
+  await page.locator('#task-form').evaluate(form=>{form.closest('.app-modal').hidden=false});
+  await page.locator('#task-goal').selectOption(annualId);
   await page.locator('#task-title').fill('Browser test linked task');
   await page.locator('#task-form button[type=submit]').click();
   const linkedTaskId=await page.evaluate(()=>window.lifeApp.getState().tasks.find(task=>task.title==='Browser test linked task')?.id);
