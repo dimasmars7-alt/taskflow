@@ -211,6 +211,10 @@
     }
   }, true);
 
+  document.addEventListener("shtab-goal-new", (event) => {
+    open(mounted.get("goal-form"), event.target instanceof HTMLElement ? event.target : null);
+  }, true);
+
   document.addEventListener("shtab-event-new", (event) => {
     open(mounted.get("event-form"), event.target instanceof HTMLElement ? event.target : null);
   }, true);
