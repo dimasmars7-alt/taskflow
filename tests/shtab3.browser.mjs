@@ -53,7 +53,7 @@ try{
   await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
   await page.locator('#calendar-agenda .agenda-action-edit').click();
-  console.log('task edit state',await page.evaluate(()=>{const editor=document.querySelector('#task-form')?.closest('details');return {pageHidden:document.querySelector('#page-tasks')?.classList.contains('hidden'),open:editor?.open,openAttr:editor?.hasAttribute('open'),visible:!!document.querySelector('#task-title')?.getClientRects().length,media:matchMedia('(min-width: 901px)').matches}}));
+  console.log('task edit state',await page.evaluate(()=>{const el=document.querySelector('#task-title'),editor=el?.closest('details');let chain=[],node=el;for(let i=0;node&&i<7;i++,node=node.parentElement){const cs=getComputedStyle(node),r=node.getBoundingClientRect();chain.push({tag:node.tagName,id:node.id,cls:node.className,display:cs.display,visibility:cs.visibility,hidden:node.hidden,rect:[r.x,r.y,r.width,r.height]})}return {open:editor?.open,media:matchMedia('(min-width: 901px)').matches,chain}}));
   await page.locator('#task-title').fill('Проверить изменённую задачу');
   await page.locator('#task-time').fill('11:15');
   await page.locator('#task-end-time').fill('12:00');
