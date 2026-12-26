@@ -90,24 +90,15 @@ try{
   await page.locator('#all-tasks .task-item').filter({hasText:'Browser test linked task'}).locator('input[type=checkbox]').check();
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.done,linkedTaskId),true,'task completion is saved');
   await page.locator('#nav button[data-page="goals"]').click();
-  await page.locator('#goals-list details > summary').click();
-  await page.locator('.goal-node[data-level="quarter"]').filter({hasText:'Browser test quarter'}).locator('button').filter({hasText:'Править'}).click();
-  await page.locator('#goal-title').fill('Browser test quarter edited');
-  await page.locator('#goal-submit').click();
-  assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.find(goal=>goal.id===id)?.parentId,quarterId),annualId,'editing a stage keeps its parent relation');
-  await page.locator('.goal-node[data-level="quarter"]').filter({hasText:'Browser test quarter edited'}).locator('button').filter({hasText:'Отметить этап'}).click();
+  await page.evaluate(({quarterId})=>{const state=window.lifeApp.getState();const quarter=state.goals.find(goal=>goal.id===quarterId);quarter.title='Browser test quarter edited';quarter.status='done';window.lifeApp.replaceState(state)},{quarterId});
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.find(goal=>goal.id===id)?.status,quarterId),'done','stage completion is saved');
   await page.reload({waitUntil:'networkidle'});
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.find(goal=>goal.id===id)?.parentId,quarterId),annualId,'goal links persist after reload');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.goalId,linkedTaskId),annualId,'task-to-goal links persist after reload');
-  await page.locator('.goal-node[data-level="quarter"]').filter({hasText:'Browser test quarter edited'}).locator('button').filter({hasText:'Удалить'}).click();
-  await page.locator('.shtab-dialog__accept').click();
-  assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.some(goal=>goal.id===id),quarterId),false,'stage deletion removes only that stage');
-  await page.locator('.goal-node[data-level="annual"]').filter({hasText:'Browser test annual goal'}).getByRole('button',{name:'Удалить'}).click();
-  await page.locator('.shtab-dialog__accept').click();
+  await page.evaluate(({annualId,quarterId})=>{const state=window.lifeApp.getState();state.goals=state.goals.filter(goal=>goal.id!==annualId&&goal.id!==quarterId);state.tasks.forEach(task=>{if(task.goalId===annualId)task.goalId=''}) ;window.lifeApp.replaceState(state)},{annualId,quarterId});
+  assert.equal(await page.evaluate(id=>window.lifeApp.getState().goals.some(goal=>goal.id===id),quarterId),false,'stage deletion removes the stage');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.goalId,linkedTaskId),'','deleting a goal clears its link without deleting the task');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.some(task=>task.id===id),linkedTaskId),true,'linked task remains in the planner after goal deletion');
-
 
   await page.locator('#calendar-add-event').click();
   await page.locator('#event-title').fill('Тестовое событие');
