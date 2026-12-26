@@ -74,7 +74,7 @@ try{
   await page.locator('#goal-submit').click();
   const annualId=await page.evaluate(()=>window.lifeApp.getState().goals.find(goal=>goal.title==='Browser test annual goal')?.id);
   assert.ok(annualId,'goal submit stores the annual goal');
-  await page.locator('.goal-node[data-level="annual"]').filter({hasText:'Browser test annual goal'}).getByRole('button',{name:'+ Квартал'}).click();
+  await page.locator('.goal-node[data-level="annual"]').filter({hasText:'Browser test annual goal'}).locator('button').filter({hasText:'Квартал'}).click();
   await page.locator('#goal-title').fill('Browser test quarter');
   await page.locator('#goal-submit').click();
   const quarterId=await page.evaluate(()=>window.lifeApp.getState().goals.find(goal=>goal.title==='Browser test quarter')?.id);
