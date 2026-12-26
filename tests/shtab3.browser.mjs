@@ -100,6 +100,7 @@ try{
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.goalId,linkedTaskId),'','deleting a goal clears its link without deleting the task');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.some(task=>task.id===id),linkedTaskId),true,'linked task remains in the planner after goal deletion');
 
+  await page.locator('#nav button[data-page="calendar"]').click();
   await page.locator('#calendar-add-event').click();
   await page.locator('#event-title').fill('Тестовое событие');
   await page.locator('#event-time').fill('12:30');
