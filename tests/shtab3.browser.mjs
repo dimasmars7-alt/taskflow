@@ -53,6 +53,7 @@ try{
   await page.locator('#calendar-date').fill(await page.locator('#task-date').inputValue());
   await page.locator('[data-calendar-mode="day"]').click();
   await page.locator('#calendar-agenda .agenda-action-edit').click();
+  console.log('task edit state',await page.evaluate(()=>{const editor=document.querySelector('#task-form')?.closest('details');return {pageHidden:document.querySelector('#page-tasks')?.classList.contains('hidden'),open:editor?.open,openAttr:editor?.hasAttribute('open'),visible:!!document.querySelector('#task-title')?.getClientRects().length,media:matchMedia('(min-width: 901px)').matches}}));
   await page.locator('#task-title').fill('Проверить изменённую задачу');
   await page.locator('#task-time').fill('11:15');
   await page.locator('#task-end-time').fill('12:00');
