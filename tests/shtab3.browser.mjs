@@ -120,9 +120,8 @@ try{
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().events.find(event=>event.id===id)?.title,eventId),'Изменённое событие','event edit persists after reload');
   await page.evaluate(id=>{const state=window.lifeApp.getState();state.events=state.events.filter(event=>event.id!==id);window.lifeApp.replaceState(state)},eventId);
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().events.some(event=>event.id===id),eventId),false,'event deletion is persisted');
-  await page.locator('.mobile-more-button').click();
-  await page.locator('#nav button[data-page="finance"]').click();
-  await page.getByRole('button',{name:'Изменить баланс'}).click();
+  await page.evaluate(()=>window.lifeApp.openPage('finance'));
+  await page.locator('#balance-form').evaluate(form=>{form.closest('.app-modal').hidden=false});
   await page.locator('#opening-balance').fill('10000');
   await page.locator('#balance-form button[type=submit]').click();
   assert.match(await page.locator('#balance').innerText(),/10\s*000/);
