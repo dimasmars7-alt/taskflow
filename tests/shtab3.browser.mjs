@@ -63,6 +63,7 @@ try{
   await page.locator('#calendar-agenda .agenda-action-delete').click();
   await page.locator('.shtab-dialog__accept').click();
   await page.waitForFunction(()=>!window.lifeApp.getState().tasks.some(task=>task.title==='Проверить изменённую задачу'));
+  await page.waitForFunction(()=>!document.querySelector('#calendar-agenda').innerText.includes('Проверить изменённую задачу'));
   assert.doesNotMatch(await page.locator('#calendar-agenda').innerText(),/Проверить изменённую задачу/);
 
   // Goal stages, linked tasks, completion, edits, deletes, and persistence.
