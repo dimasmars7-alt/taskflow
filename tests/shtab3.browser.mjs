@@ -108,7 +108,7 @@ try{
   await page.locator('#event-note').fill('Проверка календарной записи');
   await page.locator('#event-date').fill(await page.locator('#calendar-date').evaluate(el=>el.value));
   await page.locator('#event-form button[type=submit]').click();
-  assert.match(await page.locator('#calendar-agenda').innerText(),/Тестовое событие.*12:30/s);
+  assert.match(await page.locator('#calendar-agenda').innerText(),/12:30.*Тестовое событие/s);
   assert.match(await page.locator('#calendar-agenda').innerText(),/45 мин/,'event duration follows the selected end time');
   assert.equal(await page.locator('#event-time').evaluate(el=>el.closest('.time-range-row')===document.querySelector('#event-end-time').closest('.time-range-row')),true,'start and end share one row');
   await page.locator('#calendar-agenda .agenda-action-edit').click();
