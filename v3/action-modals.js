@@ -122,7 +122,7 @@
   const task = mountCard("task-form", "Новая задача");
   const event = mountCard("event-form", "Новое событие");
   const goal = mountCard("goal-form", "Новая цель");
-  const balance = mountCard("balance-form", "Исходный баланс");
+  const balance = window.matchMedia("(min-width: 901px)").matches ? mountForm("balance-form", "Исходный баланс") : mountCard("balance-form", "Исходный баланс");
   const transaction = mountCard("transaction-form", "Новая операция");
   const habit = mountCard("habit-form", "Новая привычка");
   const purchase = mountCard("purchase-form", "Новая покупка");
@@ -193,6 +193,13 @@
       open(task, action);
       return;
     }
+    if (action.closest(".goal-node") && /^\+ (Квартал|Месяц)$/.test(action.textContent.trim())) {
+      open(goal, action);
+      return;
+    }
+    if (action.classList.contains("agenda-action-edit") && action.closest("#calendar-agenda") && action.closest(".agenda-item")?.querySelector(".task-kind")) {
+      open(task, action);
+    }
     if (action.textContent.trim() === "Править") {
       if (action.closest(".goal-node")) open(goal, action);
       else if (action.closest("#event-list")) open(event, action);
@@ -202,6 +209,10 @@
       const modal = mounted.get(action.id.replace("-cancel", "-form"));
       if (modal) setTimeout(() => modal.close(false), 0);
     }
+  }, true);
+
+  document.addEventListener("shtab-goal-new", (event) => {
+    open(mounted.get("goal-form"), event.target instanceof HTMLElement ? event.target : null);
   }, true);
 
   document.addEventListener("shtab-event-new", (event) => {
