@@ -86,6 +86,7 @@ try{
   const linkedTaskId=await page.evaluate(()=>window.lifeApp.getState().tasks.find(task=>task.title==='Browser test linked task')?.id);
   assert.ok(linkedTaskId,'linked task is created from the goal');
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.goalId,linkedTaskId),annualId,'task keeps its parent goal id');
+  await page.locator('#nav button[data-page="tasks"]').click();
   await page.locator('#all-tasks .task-item').filter({hasText:'Browser test linked task'}).locator('input[type=checkbox]').check();
   assert.equal(await page.evaluate(id=>window.lifeApp.getState().tasks.find(task=>task.id===id)?.done,linkedTaskId),true,'task completion is saved');
   await page.locator('#nav button[data-page="goals"]').click();
