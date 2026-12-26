@@ -1480,27 +1480,27 @@ main{position:relative}
 /* Compact, consistent desktop workspace. Mobile layout keeps its existing spacing. */
 @media (min-width: 901px) {
   .grid { gap: 14px; }
-  .grid:not(.hidden) > .card { padding: 17px; border-radius: 16px; }
-  .grid:not(.hidden) > .card h2 { margin-bottom: 10px; }
-  .grid:not(.hidden) > .card > .row { gap: 10px; }
-  .grid:not(.hidden) > .card .form { gap: 10px; }
-  .grid:not(.hidden) > .card .form label { gap: 5px; }
-  .grid:not(.hidden) > .card .form input,
-  .grid:not(.hidden) > .card .form select,
-  .grid:not(.hidden) > .card .form textarea,
-  .grid:not(.hidden) > .card .calendar-choice,
-  .grid:not(.hidden) > .card .goal-filter,
-  .grid:not(.hidden) > .card input[type="date"],
-  .grid:not(.hidden) > .card input[type="month"] {
+  #shell main .grid:not(.hidden) > .card { padding: 17px; border-radius: 16px; }
+  #shell main .grid:not(.hidden) > .card h2 { margin-bottom: 10px; }
+  #shell main .grid:not(.hidden) > .card > .row { gap: 10px; }
+  #shell main .grid:not(.hidden) > .card .form { gap: 10px; }
+  #shell main .grid:not(.hidden) > .card .form label { gap: 5px; }
+  #shell main .grid:not(.hidden) > .card .form input,
+  #shell main .grid:not(.hidden) > .card .form select,
+  #shell main .grid:not(.hidden) > .card .form textarea,
+  #shell main .grid:not(.hidden) > .card .calendar-choice,
+  #shell main .grid:not(.hidden) > .card .goal-filter,
+  #shell main .grid:not(.hidden) > .card input[type="date"],
+  #shell main .grid:not(.hidden) > .card input[type="month"] {
     min-height: 38px; padding: 7px 10px; border-radius: 9px;
   }
-  .grid:not(.hidden) > .card .form textarea { min-height: 62px; }
-  .grid:not(.hidden) > .card .btn { min-height: 36px; padding: 7px 11px; border-radius: 9px; font-size: 13px; }
-  .grid:not(.hidden) > .card .list { gap: 7px; }
-  .grid:not(.hidden) > .card .list li { padding: 9px 11px; border-radius: 10px; }
-  .grid:not(.hidden) > .card details > summary { cursor: pointer; }
-  .grid:not(.hidden) > .card details:not([open]) > summary { color: var(--fg); }
-  .grid:not(.hidden) > .card details > summary::marker { color: var(--accent); }
+  #shell main .grid:not(.hidden) > .card .form textarea { min-height: 62px; }
+  #shell main .grid:not(.hidden) > .card .btn { min-height: 36px; padding: 7px 11px; border-radius: 9px; font-size: 13px; }
+  #shell main .grid:not(.hidden) > .card .list { gap: 7px; }
+  #shell main .grid:not(.hidden) > .card .list li { padding: 9px 11px; border-radius: 10px; }
+  #shell main .grid:not(.hidden) > .card details > summary { cursor: pointer; }
+  #shell main .grid:not(.hidden) > .card details:not([open]) > summary { color: var(--fg); }
+  #shell main .grid:not(.hidden) > .card details > summary::marker { color: var(--accent); }
   #page-goals .goal-node { padding: 11px; border-radius: 11px; }
   #page-goals .goal-node-head { gap: 7px; }
   #page-goals .goal-children { gap: 7px; margin-top: 6px; }
