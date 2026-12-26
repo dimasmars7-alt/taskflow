@@ -126,7 +126,7 @@ try{
   assert.deepEqual(failures,[],'no runtime errors in browser');
   // Mobile layout: every section stays within the viewport and the home header does not overlap.
   await page.setViewportSize({width:390,height:844});
-  assert.equal(await page.locator('#page-tasks>.card').evaluate(el=>getComputedStyle(el).paddingTop),'14px','desktop compact overrides do not change phone card spacing');
+  assert.equal(await page.locator('#page-tasks>.day-workspace').evaluate(el=>getComputedStyle(el).paddingTop),'14px','desktop compact overrides do not change phone card spacing');
   await page.evaluate(()=>window.lifeApp.openPage('tasks'));
   await page.locator('#new-task').click();
   assert.equal(await page.locator('#nav').evaluate(el=>getComputedStyle(el).visibility),'visible','bottom navigation stays available while an action form is open');
