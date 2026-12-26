@@ -193,6 +193,9 @@
       open(task, action);
       return;
     }
+    if (action.classList.contains("agenda-action-edit") && action.closest("#calendar-agenda") && action.closest(".agenda-item")?.querySelector(".task-kind")) {
+      open(task, action);
+    }
     if (action.textContent.trim() === "Править") {
       if (action.closest(".goal-node")) open(goal, action);
       else if (action.closest("#event-list")) open(event, action);
