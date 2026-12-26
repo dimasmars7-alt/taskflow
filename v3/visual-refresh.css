@@ -1517,3 +1517,12 @@ main{position:relative}
   #page-finance .finance-plan-summary,
   #page-finance .finance-plan-actual { gap: 8px; }
 }
+
+@media (min-width: 901px) {
+  .app-modal .form input, .app-modal .form select, .app-modal .form textarea,
+  .app-modal input[type="date"], .app-modal input[type="month"] {
+    min-height: 38px; padding: 7px 10px; border-radius: 9px;
+  }
+  .app-modal .form textarea { min-height: 62px; }
+  .app-modal .btn { min-height: 36px; padding: 7px 11px; border-radius: 9px; font-size: 13px; }
+}
