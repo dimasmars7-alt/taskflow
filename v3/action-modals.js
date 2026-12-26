@@ -193,6 +193,10 @@
       open(task, action);
       return;
     }
+    if (action.closest(".goal-node") && /^\+ (Квартал|Месяц)$/.test(action.textContent.trim())) {
+      open(goal, action);
+      return;
+    }
     if (action.classList.contains("agenda-action-edit") && action.closest("#calendar-agenda") && action.closest(".agenda-item")?.querySelector(".task-kind")) {
       open(task, action);
     }
