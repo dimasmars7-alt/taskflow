@@ -5,15 +5,15 @@
   if(!host)return;
   const status=$('system-notification-status'),enable=$('system-notification-enable'),test=$('system-notification-test');
   const KEY='moy-shtab-system-notifications-v1',SENT_KEY=KEY+'-sent';
-  const defaults={tasks:true,events:true,lead:15};
+  const defaults={tasks:true,events:true,reminders:true,lead:15};
   let timer=0,config=load();
   function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...defaults}}}
-  function save(){config={tasks:$('system-notify-tasks').checked,events:$('system-notify-events').checked,lead:Number($('system-notify-lead').value)||15};localStorage.setItem(KEY,JSON.stringify(config));tick()}
+  function save(){config={tasks:$('system-notify-tasks').checked,events:$('system-notify-events').checked,reminders:$('system-notify-reminders').checked,lead:Number($('system-notify-lead').value)||15};localStorage.setItem(KEY,JSON.stringify(config));tick()}
   function setStatus(message,state='info'){status.textContent=message;status.dataset.state=state}
   function permission(){return typeof Notification==='undefined'?'unsupported':Notification.permission}
   function render(){
     $('system-notify-tasks').checked=!!config.tasks;
-    $('system-notify-events').checked=!!config.events;
+    $('system-notify-events').checked=!!config.events;$('system-notify-reminders').checked=config.reminders!==false;
     $('system-notify-lead').value=String(config.lead);
     const p=permission();
     if(p==='granted'){setStatus('Разрешено · напоминания включены для выбранных типов записей.','ready');enable.hidden=true;test.disabled=false}
@@ -35,12 +35,14 @@
     catch(error){setStatus('Не удалось показать уведомление: '+String(error.message||error),'blocked')}
   }
   function sentKeys(){try{return JSON.parse(localStorage.getItem(SENT_KEY)||'[]')}catch{return []}}
+  function nextReminderDate(date,frequency){const d=new Date(date+'T12:00:00');if(Number.isNaN(d.getTime()))return '';if(frequency==='weekly')d.setDate(d.getDate()+7);else{const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   async function tick(){
-    if(permission()!=='granted'||!config.tasks&&!config.events||!navigator.serviceWorker)return;
+    if(permission()!=='granted'||!config.tasks&&!config.events&&!config.reminders||!navigator.serviceWorker)return;
     const now=Date.now(),state=window.lifeApp?.getState?.();if(!state)return;
     const records=[
       ...(config.tasks?(Array.isArray(state.tasks)?state.tasks:[]).filter(x=>!x.done).map(x=>({...x,kind:'task'})):[]),
-      ...(config.events?(Array.isArray(state.events)?state.events:[]).map(x=>({...x,kind:'event'})):[])
+      ...(config.events?(Array.isArray(state.events)?state.events:[]).map(x=>({...x,kind:'event'})):[]),
+      ...(config.reminders?(Array.isArray(state.recurringReminders)?state.recurringReminders:[]).filter(x=>x.enabled!==false).map(x=>({...x,date:x.nextDate,kind:'reminder'})):[])
     ].filter(x=>x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^\d{1,2}:\d{2}$/.test(String(x.time||''))&&x.title);
     const sent=new Set(sentKeys());
     for(const item of records){
@@ -49,14 +51,15 @@
       const reminderAt=at-config.lead*60000,key=String(item.kind)+':'+String(item.id)+':'+item.date+':'+item.time;
       if(now<reminderAt||now>reminderAt+90000||sent.has(key))continue;
       try{
-        await show(item.kind==='event'?'Скоро событие':'Скоро задача',String(item.title),'./#'+(item.kind==='event'?'calendar':'tasks'),'shtab-reminder-'+key);
+        await show(item.kind==='event'?'Скоро событие':item.kind==='reminder'?'Повторяющееся напоминание':'Скоро задача',String(item.title),'./#'+(item.kind==='event'?'calendar':item.kind==='reminder'?'habits':'tasks'),'shtab-reminder-'+key);
         sent.add(key);localStorage.setItem(SENT_KEY,JSON.stringify([...sent].slice(-200)));
+        if(item.kind==='reminder'){const nextState=window.lifeApp.getState(),reminder=nextState.recurringReminders.find(x=>String(x.id)===String(item.id));if(reminder){reminder.nextDate=nextReminderDate(item.date,item.frequency);while(reminder.nextDate&&new Date(reminder.nextDate+'T'+String(reminder.time||'00:00')+':00').getTime()-config.lead*60000<=now)reminder.nextDate=nextReminderDate(reminder.nextDate,item.frequency);window.lifeApp.replaceState(nextState)}}
       }catch(error){setStatus('Напоминание не удалось показать: '+String(error.message||error),'blocked')}
     }
   }
   enable.addEventListener('click',requestPermission);
   test.addEventListener('click',sendTest);
-  for(const id of ['system-notify-tasks','system-notify-events','system-notify-lead'])$(id).addEventListener('change',save);
+  for(const id of ['system-notify-tasks','system-notify-events','system-notify-reminders','system-notify-lead'])$(id).addEventListener('change',save);
   document.addEventListener('life-data-change',tick);
   document.addEventListener('visibilitychange',tick);
   render();tick();timer=setInterval(tick,20000);
